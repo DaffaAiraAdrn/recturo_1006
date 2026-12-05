@@ -13,18 +13,18 @@ class Article {
   final String authorAvatar;
 
   const Article({
-    required this.id, 
-    required this.title, 
-    required this.description, 
-    required this.imageUrl, 
-    required this.url, 
-    required this.publishedAt, 
-    required this.readingTime, 
-    required this.reactions, 
-    required this.comments, 
-    required this.tags, 
-    required this.authorName, 
-    required this.authorAvatar
+    required this.id,
+    required this.title,
+    required this.description,
+    required this.imageUrl,
+    required this.url,
+    required this.publishedAt,
+    required this.readingTime,
+    required this.reactions,
+    required this.comments,
+    required this.tags,
+    required this.authorName,
+    required this.authorAvatar,
   });
 
   factory Article.fromJson(Map<String, dynamic> json) {
@@ -37,7 +37,7 @@ class Article {
       description: json['description'] ?? '',
       imageUrl: json['cover_image'] ?? json['social_image'] ?? '',
       url: json['url'] ?? '',
-      publishedAt: published == null ? null: DateTime.tryParse(published),
+      publishedAt: published == null ? null : DateTime.tryParse(published),
       readingTime: (json['reading_time_minutes'] as num?)?.toInt() ?? 1,
       reactions: (json['positive_reactions_count'] as num?)?.toInt() ?? 0,
       comments: (json['comment_count'] as num?)?.toInt() ?? 0,
@@ -50,20 +50,13 @@ class Article {
     if (raw is List) {
       return raw.map((e) => e.toString()).toList();
     }
-    if(raw is String){
+    if (raw is String) {
       return raw
           .split(',')
           .map((e) => e.trim())
-          .where((e) => e.isNotEmpty  )
+          .where((e) => e.isNotEmpty)
           .toList();
     }
     return [];
-
   }
-  
-    
-
-
-
-  
 }
