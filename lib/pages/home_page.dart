@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
+import '../widgets/article_card.dart';
 import '../providers/article_provider.dart';
 
 class HomePage extends StatelessWidget {
@@ -21,12 +21,12 @@ class HomePage extends StatelessWidget {
         ViewState.error => _buildError(context, provider.errorMessage),
         ViewState.empty => _buildEmpty(),
         ViewState.data => ListView.builder(
+          padding: const EdgeInsets.symmetric(vertical: 8),
           itemCount: provider.articles.length,
           itemBuilder: (context, index) {
             final article = provider.articles[index];
-            return ListTile(
-              title: Text(article.title),
-              subtitle: Text(article.authorName),
+            return ArticleCard(
+              article: article,
             );
           },
         ),
