@@ -11,7 +11,7 @@ class ArticleProvider extends ChangeNotifier {
   ViewState _state = ViewState.loading;
   List<Article> _recommend = [];
   List<Article> _articles = [];
-  String _tag = 'dude';
+  String _tag = 'flutter';
   String _errorMessage = '';
 
   ViewState get state => _state;

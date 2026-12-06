@@ -67,28 +67,32 @@ class ArticleCard extends StatelessWidget {
       child: SizedBox(
         width: 96,
         height: 72,
-        child: article.imageUrl.isEmpty
-            ? _placeholder()
-            : Image.network(
-                article.imageUrl,
-                fit: BoxFit.cover,
-                loadingBuilder: (context, child, progress) {
-                  if (progress == null) return child;
-                  return Container(
-                    color: Colors.grey.shade200,
-                    child: const Center(
-                      child: SizedBox(
-                        width: 20,
-                        height: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2),
+        // Hero: gambar "terbang" ke DetailPage yang memakai tag yang sama.
+        child: Hero(
+          tag: 'list-${article.id}',
+          child: article.imageUrl.isEmpty
+              ? _placeholder()
+              : Image.network(
+                  article.imageUrl,
+                  fit: BoxFit.cover,
+                  loadingBuilder: (context, child, progress) {
+                    if (progress == null) return child;
+                    return Container(
+                      color: Colors.grey.shade200,
+                      child: const Center(
+                        child: SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        ),
                       ),
-                    ),
-                  );
-                },
-                errorBuilder: (context, error, stackTrace) {
-                  return _placeholder();
-                },
-              ),
+                    );
+                  },
+                  errorBuilder: (context, error, stackTrace) {
+                    return _placeholder();
+                  },
+                ),
+        ),
       ),
     );
   }

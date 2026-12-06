@@ -5,6 +5,7 @@ import '../providers/article_provider.dart';
 import '../widgets/topic_chips.dart';
 import '../models/article.dart';
 import '../widgets/recommend_carousel.dart';
+import 'detail_page.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -30,9 +31,15 @@ class HomePage extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: 16),
             itemCount: provider.articles.length + 1,
             itemBuilder: (context, index) {
-              if (index == 0) return _buildHeader(provider.recommend);
+              if (index == 0) {
+                return _buildHeader(context, provider.recommend);
+              }
               final article = provider.articles[index - 1];
-              return ArticleCard(article: article);
+              return ArticleCard(
+                article: article,
+                onTap: () =>
+                    _openDetail(context, article, 'list-${article.id}'),
+              );
             },
           ),
         ),
@@ -40,7 +47,18 @@ class HomePage extends StatelessWidget {
     );
   }
 
-  Widget _buildHeader(List<Article> recommend) {
+  /// Buka DetailPage dan kirim artikel lewat constructor (W1).
+  /// heroTag harus sama dengan tag Hero di widget asal.
+  void _openDetail(BuildContext context, Article article, String heroTag) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => DetailPage(article: article, heroTag: heroTag),
+      ),
+    );
+  }
+
+  Widget _buildHeader(BuildContext context, List<Article> recommend) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -52,7 +70,11 @@ class HomePage extends StatelessWidget {
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
           ),
-          RecommendCarousel(articles: recommend),
+          RecommendCarousel(
+            articles: recommend,
+            onTap: (article) =>
+                _openDetail(context, article, 'carousel-${article.id}'),
+          ),
           const SizedBox(height: 16),
           const Divider(indent: 16, endIndent: 16),
         ],
