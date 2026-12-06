@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import 'pages/home_page.dart';
+import 'pages/main_shell.dart';
 import 'providers/article_provider.dart';
 import 'services/devto_service.dart';
 import 'theme/app_theme.dart';
@@ -28,7 +28,7 @@ class RecturoApp extends StatelessWidget {
       title: 'Recturo',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
-      home: const HomePage(),
+      home: const MainShell(),
     );
   }
 }
