@@ -11,7 +11,7 @@ class ArticleProvider extends ChangeNotifier {
   ViewState _state = ViewState.loading;
   List<Article> _recommend = [];
   List<Article> _articles = [];
-  String _tag = 'flutter';
+  String _tag = 'dude';
   String _errorMessage = '';
 
   ViewState get state => _state;
@@ -20,10 +20,11 @@ class ArticleProvider extends ChangeNotifier {
   String get tag => _tag;
   String get errorMessage => _errorMessage;
 
-  Future<void> fetchAll() async {
-    _state = ViewState.loading;
-    notifyListeners();
-
+  Future<void> fetchAll({bool showLoading = true}) async {
+    if (showLoading) {
+      _state = ViewState.loading;
+      notifyListeners();
+    }
     try {
       final results = await Future.wait([
         _service.fetchArticles(tag: _tag, perPage: 5, top: 7),
