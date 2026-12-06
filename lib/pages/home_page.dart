@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../widgets/article_card.dart';
 import '../providers/article_provider.dart';
+import '../widgets/topic_chips.dart';
+import '../models/article.dart';
+import '../widgets/recommend_carousel.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -20,38 +23,86 @@ class HomePage extends StatelessWidget {
         ViewState.loading => const Center(child: CircularProgressIndicator()),
         ViewState.error => _buildError(context, provider.errorMessage),
         ViewState.empty => _buildEmpty(),
-        ViewState.data => ListView.builder(
-          padding: const EdgeInsets.symmetric(vertical: 8),
-          itemCount: provider.articles.length,
-          itemBuilder: (context, index) {
-            final article = provider.articles[index];
-            return ArticleCard(
-              article: article,
-            );
-          },
+        ViewState.data => RefreshIndicator(
+          onRefresh: () =>
+              context.read<ArticleProvider>().fetchAll(showLoading: false),
+          child: ListView.builder(
+            padding: const EdgeInsets.only(bottom: 16),
+            itemCount: provider.articles.length + 1,
+            itemBuilder: (context, index) {
+              if (index == 0) return _buildHeader(provider.recommend);
+              final article = provider.articles[index - 1];
+              return ArticleCard(article: article);
+            },
+          ),
         ),
       },
     );
   }
 
-  Widget _buildEmpty() {
-    return const Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(Icons.description_outlined, size: 64, color: Colors.grey),
-          SizedBox(height: 12),
-          Text(
-            'Belum ada artikel',
-            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+  Widget _buildHeader(List<Article> recommend) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (recommend.isNotEmpty) ...[
+          const Padding(
+            padding: EdgeInsets.fromLTRB(16, 16, 16, 8),
+            child: Text(
+              'Rekomendasi Minggu Ini',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
           ),
-          SizedBox(height: 4),
-          Text(
-            'Tidak ada artikel untuk topik ini. Coba cari topik yang lain.',
-            style: TextStyle(color: Colors.grey),
-          ),
+          RecommendCarousel(articles: recommend),
+          const SizedBox(height: 16),
+          const Divider(indent: 16, endIndent: 16),
         ],
-      ),
+        const Padding(
+          padding: EdgeInsets.fromLTRB(16, 16, 16, 8),
+          child: Text(
+            'Artikel Lainnya',
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          ),
+        ),
+        const TopicChips(),
+        const SizedBox(height: 8),
+      ],
+    );
+  }
+
+  Widget _buildEmpty() {
+    return const Column(
+      children: [
+        SizedBox(height: 8),
+        TopicChips(),
+        Expanded(
+          child: Center(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.description_outlined,
+                    size: 64,
+                    color: Colors.grey,
+                  ),
+                  SizedBox(height: 12),
+                  Text(
+                    'Belum ada artikel',
+                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+                  ),
+                  SizedBox(height: 4),
+                  Text(
+                    'Tidak ada artikel untuk topik ini. Coba cari topik yang lain.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: Colors.grey),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 
