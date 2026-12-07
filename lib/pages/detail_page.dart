@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../models/article.dart';
+import '../providers/reading_list_provider.dart';
 
 /// Halaman detail artikel. Data diterima lewat constructor (W1).
 class DetailPage extends StatelessWidget {
@@ -52,10 +54,28 @@ class DetailPage extends StatelessWidget {
     }
   }
 
+  Future<void> _toggleSave(BuildContext context, bool saved) async {
+    final provider = context.read<ReadingListProvider>();
+    // Sudah tersimpan → hapus; belum → simpan.
+    if (saved) {
+      await provider.remove(article.id);
+    } else {
+      await provider.save(article);
+    }
+    // Halaman mungkin sudah ditutup selama menunggu database.
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(saved ? 'Dihapus dari Bacaan' : 'Disimpan ke Bacaan'),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final date = _formatDate(article.publishedAt);
+    final saved = context.watch<ReadingListProvider>().isSaved(article.id);
 
     return Scaffold(
       appBar: AppBar(title: const Text('Detail Artikel')),
@@ -185,19 +205,31 @@ class DetailPage extends StatelessWidget {
                 // Tombol selebar layar, di antara dua garis pemisah
                 SizedBox(
                   width: double.infinity,
-                  child: FilledButton.icon(
-                    // TODO langkah 7: simpan ke SQLite lewat ReadingListProvider.
-                    onPressed: () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Fitur simpan dibuat pada langkah 7.'),
-                        ),
-                      );
-                    },
-                    icon: const Icon(Icons.bookmark_add_outlined),
-                    label: const Text('Simpan ke Bacaan'),
+                  child: AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 250),
+                    // Bawaan AnimatedSwitcher memakai Stack yang melonggarkan
+                    // lebar anak. passthrough meneruskan lebar penuh dari
+                    // SizedBox sehingga tombol tetap selebar layar.
+                    layoutBuilder: (current, previous) => Stack(
+                      fit: StackFit.passthrough,
+                      children: [...previous, ?current],
+                    ),
+                    child: saved
+                        ? FilledButton.tonalIcon(
+                            key: const ValueKey('saved'),
+                            onPressed: () => _toggleSave(context, saved),
+                            icon: const Icon(Icons.bookmark_added),
+                            label: const Text('Tersimpan ke bacaan'),
+                          )
+                        : FilledButton.icon(
+                            key: const ValueKey('save'),
+                            onPressed: () => _toggleSave(context, saved),
+                            icon: const Icon(Icons.bookmark_border),
+                            label: const Text('Simpan ke bacaan'),
+                          ),
                   ),
                 ),
+
                 const SizedBox(height: 8),
                 SizedBox(
                   width: double.infinity,
