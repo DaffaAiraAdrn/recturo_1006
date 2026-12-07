@@ -1,0 +1,49 @@
+import 'package:flutter/foundation.dart';
+
+import '../models/article.dart';
+import '../models/saved_article.dart';
+import '../services/database_service.dart';
+
+class ReadingListProvider extends ChangeNotifier {
+  ReadingListProvider(this._db);
+
+  final DatabaseService _db;
+  final String _uid = 'guest';
+
+  List<SavedArticle> _items = [];
+  bool _isLoading = false;
+
+  List<SavedArticle> get items => _items;
+  bool get isLoading => _isLoading;
+
+  Future<void> load() async {
+    _isLoading = true;
+    notifyListeners();
+
+    try {
+      _items = await _db.getAll(_uid);
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+
+  bool isSaved(int id) {
+    return _items.any((item) => item.id == id);
+  }
+
+  Future<void> save(Article article) async {
+    final saved = SavedArticle.fromArticle(article, _uid);
+    await _db.insert(saved);
+    // Buang versi lama (jika ada), lalu taruh yang baru di paling atas.
+    _items.removeWhere((item) => item.id == saved.id);
+    _items = [saved, ..._items];
+    notifyListeners();
+  }
+
+  Future<void> remove(int id) async {
+    await _db.delete(id, _uid);
+    _items.removeWhere((item) => item.id == id);
+    notifyListeners();
+  }
+}
