@@ -19,7 +19,10 @@ Future<void> main() async {
       providers: [
         ChangeNotifierProvider(create: (_) => SettingsProvider(prefs)),
         ChangeNotifierProvider(
-          create: (_) => ArticleProvider(DevToService())..fetchAll(),
+          create: (context) => ArticleProvider(
+            DevToService(),
+            initialTag: context.read<SettingsProvider>().defaultTag,
+          )..fetchAll(),
         ),
         ChangeNotifierProvider(
           create: (_) => ReadingListProvider(DatabaseService.instance)..load(),

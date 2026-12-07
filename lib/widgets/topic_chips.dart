@@ -5,7 +5,7 @@ import '../providers/article_provider.dart';
 class TopicChips extends StatelessWidget {
   const TopicChips({super.key});
 
-  static const _topics = [
+  static const topics = [
     'flutter',
     'dart',
     'python',
@@ -23,10 +23,10 @@ class TopicChips extends StatelessWidget {
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 16),
-        itemCount: _topics.length,
+        itemCount: topics.length,
         separatorBuilder: (context, index) => const SizedBox(width: 8),
         itemBuilder: (context, index) {
-          final topic = _topics[index];
+          final topic = topics[index];
           return ChoiceChip(
             label: Text('#$topic'),
             selected: topic == activeTag,

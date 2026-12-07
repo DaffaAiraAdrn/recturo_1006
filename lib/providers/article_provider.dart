@@ -5,13 +5,15 @@ import '../services/devto_service.dart';
 enum ViewState { loading, data, empty, error }
 
 class ArticleProvider extends ChangeNotifier {
-  ArticleProvider(this._service);
+  ArticleProvider(this._service, {String initialTag = 'flutter'})
+    : _tag = initialTag;
+
   final DevToService _service;
 
   ViewState _state = ViewState.loading;
   List<Article> _recommend = [];
   List<Article> _articles = [];
-  String _tag = 'flutter';
+  String _tag;
   String _errorMessage = '';
 
   ViewState get state => _state;
