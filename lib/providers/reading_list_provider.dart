@@ -42,8 +42,15 @@ class ReadingListProvider extends ChangeNotifier {
   }
 
   Future<void> remove(int id) async {
-    await _db.delete(id, _uid);
     _items.removeWhere((item) => item.id == id);
+    notifyListeners();
+    await _db.delete(id, _uid);
+  }
+
+  Future<void> restore(SavedArticle item) async {
+    await _db.insert(item);
+    _items = [..._items, item];
+    _items.sort((a, b) => b.savedAt.compareTo(a.savedAt));
     notifyListeners();
   }
 }

@@ -38,42 +38,73 @@ class ReadingListPage extends StatelessWidget {
   }
 
   Widget _buildItem(BuildContext context, SavedArticle item) {
-    return Card(
-      // Jarak antar-kartu sudah diatur separatorBuilder.
-      margin: EdgeInsets.zero,
-      // Efek sentuh (ripple) ikut terpotong sesuai sudut kartu.
-      clipBehavior: Clip.antiAlias,
-      child: ListTile(
-        contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        leading: ClipRRect(
-          borderRadius: BorderRadius.circular(8),
-          child: Image.network(
-            item.imageUrl,
-            width: 64,
-            height: 64,
-            fit: BoxFit.cover,
-            errorBuilder: (_, _, _) => Container(
+    return Dismissible(
+      key: ValueKey(item.id),
+      direction: DismissDirection.endToStart,
+      background: Container(
+        alignment: Alignment.centerRight,
+        padding: const EdgeInsets.only(right: 20),
+        decoration: BoxDecoration(
+          color: Colors.red.shade400,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: const Icon(Icons.delete_outline, color: Colors.white),
+      ),
+      onDismissed: (_) {
+        final provider = context.read<ReadingListProvider>();
+        provider.remove(item.id);
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            SnackBar(
+              content: const Text('Dihapus dari Bacaan'),
+              action: SnackBarAction(
+                label: 'BATAL',
+                onPressed: () => provider.restore(item),
+              ),
+            ),
+          );
+      },
+      child: Card(
+        // Jarak antar-kartu sudah diatur separatorBuilder.
+        margin: EdgeInsets.zero,
+        // Efek sentuh (ripple) ikut terpotong sesuai sudut kartu.
+        clipBehavior: Clip.antiAlias,
+        child: ListTile(
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 12,
+            vertical: 8,
+          ),
+          leading: ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: Image.network(
+              item.imageUrl,
               width: 64,
               height: 64,
-              color: Colors.grey.shade200,
-              child: const Icon(Icons.article_outlined, color: Colors.grey),
+              fit: BoxFit.cover,
+              errorBuilder: (_, _, _) => Container(
+                width: 64,
+                height: 64,
+                color: Colors.grey.shade200,
+                child: const Icon(Icons.article_outlined, color: Colors.grey),
+              ),
             ),
           ),
-        ),
-        title: Text(
-          item.title,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-          style: const TextStyle(fontWeight: FontWeight.w600),
-        ),
-        subtitle: Padding(
-          padding: const EdgeInsets.only(top: 4),
-          child: Text(item.authorName),
-        ),
-        onTap: () => Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (_) => DetailPage(article: item.toArticle()),
+          title: Text(
+            item.title,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(fontWeight: FontWeight.w600),
+          ),
+          subtitle: Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text(item.authorName),
+          ),
+          onTap: () => Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => DetailPage(article: item.toArticle()),
+            ),
           ),
         ),
       ),
