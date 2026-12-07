@@ -47,6 +47,16 @@ class ReadingListProvider extends ChangeNotifier {
     await _db.delete(id, _uid);
   }
 
+  Future<void> toggleDone(SavedArticle item) async {
+    final updated = item.copyWith(isDone: !item.isDone);
+    final index = _items.indexWhere((e) => e.id == item.id);
+    if (index != -1) {
+      _items[index] = updated;
+      notifyListeners();
+    }
+    await _db.update(updated);
+  }
+
   Future<void> restore(SavedArticle item) async {
     await _db.insert(item);
     _items = [..._items, item];

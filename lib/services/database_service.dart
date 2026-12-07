@@ -53,6 +53,16 @@ class DatabaseService {
     );
   }
 
+  Future<void> update(SavedArticle article) async {
+    final db = await database;
+    await db.update(
+      _table,
+      article.toMap(),
+      where: 'id = ? AND uid = ?',
+      whereArgs: [article.id, article.uid],
+    );
+  }
+
   Future<List<SavedArticle>> getAll(String uid) async {
     final db = await database;
     final rows = await db.query(

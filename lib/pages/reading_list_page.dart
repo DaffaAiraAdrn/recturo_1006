@@ -38,6 +38,8 @@ class ReadingListPage extends StatelessWidget {
   }
 
   Widget _buildItem(BuildContext context, SavedArticle item) {
+    final primary = Theme.of(context).colorScheme.primary;
+
     return Dismissible(
       key: ValueKey(item.id),
       direction: DismissDirection.endToStart,
@@ -94,11 +96,49 @@ class ReadingListPage extends StatelessWidget {
             item.title,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(fontWeight: FontWeight.w600),
+            style: TextStyle(
+              fontWeight: FontWeight.w600,
+              decoration: item.isDone ? TextDecoration.lineThrough : null,
+              color: item.isDone ? Colors.grey : null,
+            ),
           ),
           subtitle: Padding(
             padding: const EdgeInsets.only(top: 4),
             child: Text(item.authorName),
+          ),
+          // Ikon + teks kecil di bawahnya agar fungsi tombol jelas.
+          trailing: Tooltip(
+            message: item.isDone
+                ? 'Tandai belum dibaca'
+                : 'Tandai sudah dibaca',
+            child: InkWell(
+              borderRadius: BorderRadius.circular(8),
+              onTap: () {
+                context.read<ReadingListProvider>().toggleDone(item);
+              },
+              child: Padding(
+                padding: const EdgeInsets.all(6),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      item.isDone
+                          ? Icons.check_circle
+                          : Icons.radio_button_unchecked,
+                      color: item.isDone ? primary : Colors.grey,
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      item.isDone ? 'Selesai' : 'Tandai',
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: item.isDone ? primary : Colors.grey,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ),
           onTap: () => Navigator.push(
             context,
