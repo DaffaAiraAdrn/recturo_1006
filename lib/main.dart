@@ -1,17 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'pages/main_shell.dart';
 import 'providers/article_provider.dart';
+import 'providers/reading_list_provider.dart';
+import 'providers/settings_provider.dart';
+import 'services/database_service.dart';
 import 'services/devto_service.dart';
 import 'theme/app_theme.dart';
-import 'providers/reading_list_provider.dart';
-import 'services/database_service.dart';
 
-void main() {
+Future<void> main() async {
+  // Wajib sebelum memakai plugin (shared_preferences) sebelum runApp.
+  WidgetsFlutterBinding.ensureInitialized();
+  final prefs = await SharedPreferences.getInstance();
   runApp(
     MultiProvider(
       providers: [
+        ChangeNotifierProvider(create: (_) => SettingsProvider(prefs)),
         ChangeNotifierProvider(
           create: (_) => ArticleProvider(DevToService())..fetchAll(),
         ),
@@ -29,10 +35,13 @@ class RecturoApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = context.watch<SettingsProvider>().isDarkMode;
     return MaterialApp(
       title: 'Recturo',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      themeMode: isDark ? ThemeMode.dark : ThemeMode.light,
       home: const MainShell(),
     );
   }

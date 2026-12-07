@@ -17,4 +17,16 @@ class AppTheme {
       surfaceTintColor: Colors.transparent, // warna tidak berubah saat digulir
     ),
   );
+  static ThemeData get dark => ThemeData(
+    useMaterial3: true,
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: purple,
+      brightness: Brightness.dark,
+    ),
+    appBarTheme: const AppBarTheme(
+      backgroundColor: purple,
+      foregroundColor: Colors.white,
+      surfaceTintColor: Colors.transparent,
+    ),
+  );
 }
