@@ -4,15 +4,15 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'firebase_options.dart';
-import 'pages/main_shell.dart';
+import 'pages/auth_gate.dart';
+import 'providers/auth_provider.dart';
 import 'providers/article_provider.dart';
 import 'providers/reading_list_provider.dart';
 import 'providers/settings_provider.dart';
+import 'services/auth_service.dart';
 import 'services/database_service.dart';
 import 'services/devto_service.dart';
 import 'theme/app_theme.dart';
-import 'providers/auth_provider.dart';
-import 'services/auth_service.dart';
 
 Future<void> main() async {
   // Wajib sebelum memakai plugin (Firebase, shared_preferences) sebelum runApp.
@@ -52,7 +52,7 @@ class RecturoApp extends StatelessWidget {
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: isDark ? ThemeMode.dark : ThemeMode.light,
-      home: const MainShell(),
+      home: const AuthGate(),
     );
   }
 }

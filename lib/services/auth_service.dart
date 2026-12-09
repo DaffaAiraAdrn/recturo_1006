@@ -23,9 +23,10 @@ class AuthService {
   Future<void> register(String email, String password) async {
     try {
       await _auth.createUserWithEmailAndPassword(
-        email: email.trim(), 
-        password: password,);
-    } on FirebaseAuthException catch (e){
+        email: email.trim(),
+        password: password,
+      );
+    } on FirebaseAuthException catch (e) {
       throw Exception(messageFor(e.code));
     }
   }
@@ -39,12 +40,10 @@ class AuthService {
     'invalid-credential' => 'Email atau Kata Sandi salah',
     'email-already-in-use' => 'Email sudah terdaftar. Silahkan masuk.',
     'weak-password' => 'Kata sandi minimal 6 karakter',
-    'network-request-failed' => 'Tidak ada koneksi internet. Periksa jaringan anda',
+    'network-request-failed' =>
+      'Tidak ada koneksi internet. Periksa jaringan anda',
     'too-many-requests' => 'Terlalu banyak percobaan. Coba lagi beberapa saat',
-    'operation-not-allowed' => 'Metode masuk ini belum diaktifkan',
+    'operation-not-allowed' => 'Metode masuk ini belum diaktifkan.',
     _ => 'Terjadi kesalahan. Coba lagi.',
   };
-
-
 }
-
