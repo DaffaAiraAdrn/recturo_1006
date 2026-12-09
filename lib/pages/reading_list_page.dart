@@ -60,6 +60,9 @@ class ReadingListPage extends StatelessWidget {
           ..showSnackBar(
             SnackBar(
               content: const Text('Dihapus dari Bacaan'),
+              // SnackBar yang punya action secara bawaan tidak hilang sendiri.
+              // persist: false membuatnya hilang setelah 4 detik.
+              persist: false,
               action: SnackBarAction(
                 label: 'BATAL',
                 onPressed: () => provider.restore(item),
