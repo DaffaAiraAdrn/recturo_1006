@@ -11,6 +11,8 @@ import 'providers/settings_provider.dart';
 import 'services/database_service.dart';
 import 'services/devto_service.dart';
 import 'theme/app_theme.dart';
+import 'providers/auth_provider.dart';
+import 'services/auth_service.dart';
 
 Future<void> main() async {
   // Wajib sebelum memakai plugin (Firebase, shared_preferences) sebelum runApp.
@@ -21,6 +23,7 @@ Future<void> main() async {
   runApp(
     MultiProvider(
       providers: [
+        ChangeNotifierProvider(create: (_) => AuthProvider(AuthService())),
         ChangeNotifierProvider(create: (_) => SettingsProvider(prefs)),
         ChangeNotifierProvider(
           create: (context) => ArticleProvider(
