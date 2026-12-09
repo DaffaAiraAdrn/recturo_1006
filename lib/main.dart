@@ -1,7 +1,9 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'firebase_options.dart';
 import 'pages/main_shell.dart';
 import 'providers/article_provider.dart';
 import 'providers/reading_list_provider.dart';
@@ -11,8 +13,10 @@ import 'services/devto_service.dart';
 import 'theme/app_theme.dart';
 
 Future<void> main() async {
-  // Wajib sebelum memakai plugin (shared_preferences) sebelum runApp.
+  // Wajib sebelum memakai plugin (Firebase, shared_preferences) sebelum runApp.
   WidgetsFlutterBinding.ensureInitialized();
+  // Hubungkan aplikasi ke proyek Firebase recturo-1006.
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   final prefs = await SharedPreferences.getInstance();
   runApp(
     MultiProvider(

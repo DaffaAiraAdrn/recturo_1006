@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "450827549215",
+    "project_id": "recturo-1006",
+    "storage_bucket": "recturo-1006.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:450827549215:android:1df6552cdb89ef7aac732a",
+        "android_client_info": {
+          "package_name": "dev.appmob.daffa.recturo_1006"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDhlNmrsyQKBkLTzYUTnhK0x0HOOhyAiLU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
