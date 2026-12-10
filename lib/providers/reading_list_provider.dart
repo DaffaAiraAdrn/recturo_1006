@@ -8,7 +8,7 @@ class ReadingListProvider extends ChangeNotifier {
   ReadingListProvider(this._db);
 
   final DatabaseService _db;
-  final String _uid = 'guest';
+  String _uid = 'guest';
 
   List<SavedArticle> _items = [];
   bool _isLoading = false;
@@ -26,6 +26,14 @@ class ReadingListProvider extends ChangeNotifier {
       _isLoading = false;
       notifyListeners();
     }
+  }
+
+  void setUid(String? uid) {
+    final newUid = uid ?? 'guest';
+    if (newUid == _uid) return;
+    _uid = newUid;
+    _items = [];
+    Future.microtask(load);
   }
 
   bool isSaved(int id) {

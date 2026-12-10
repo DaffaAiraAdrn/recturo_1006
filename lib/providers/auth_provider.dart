@@ -26,10 +26,10 @@ class AuthProvider extends ChangeNotifier {
   String? get error => _error;
 
   Future<bool> signIn(String email, String password) =>
-    _run(() => _service.signIn(email, password));
-  
+      _run(() => _service.signIn(email, password));
+
   Future<bool> register(String email, String password) =>
-    _run(() => _service.register(email, password));
+      _run(() => _service.register(email, password));
 
   Future<void> signOut() => _service.signOut();
 
@@ -37,13 +37,12 @@ class AuthProvider extends ChangeNotifier {
     _isLoading = true;
     _error = null;
     notifyListeners();
-    try{
+    try {
       await action();
       return true;
     } catch (e) {
       _error = e.toString().replaceFirst('Exception: ', '');
       return false;
-
     } finally {
       _isLoading = false;
       notifyListeners();
@@ -55,6 +54,4 @@ class AuthProvider extends ChangeNotifier {
     _sub.cancel();
     super.dispose();
   }
-
 }
-

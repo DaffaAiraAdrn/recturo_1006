@@ -31,8 +31,9 @@ Future<void> main() async {
             initialTag: context.read<SettingsProvider>().defaultTag,
           )..fetchAll(),
         ),
-        ChangeNotifierProvider(
-          create: (_) => ReadingListProvider(DatabaseService.instance)..load(),
+        ChangeNotifierProxyProvider<AuthProvider, ReadingListProvider>(
+          create: (_) => ReadingListProvider(DatabaseService.instance),
+          update: (_, auth, reading) => reading!..setUid(auth.user?.uid),
         ),
       ],
       child: const RecturoApp(),
