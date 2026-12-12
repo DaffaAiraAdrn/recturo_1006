@@ -8,7 +8,7 @@ Sumber acuan tunggal untuk warna, huruf, bentuk, ikon, gerak, dan gaya bahasa di
 |---|---|
 | Nama | Recturo |
 | Label di HP | Recturo 1006 |
-| Kalimat singkat | Baca, simpan, pahami. |
+| Kalimat singkat | Bacaan harian untuk developer. |
 | Kepribadian | Tenang, fokus, rapi, ramah bagi pemula |
 | Pengguna | Mahasiswa dan pengembang pemula yang membaca artikel teknologi |
 

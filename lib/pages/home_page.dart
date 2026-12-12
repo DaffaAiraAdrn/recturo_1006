@@ -15,9 +15,16 @@ class HomePage extends StatelessWidget {
     final provider = context.watch<ArticleProvider>();
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'Recturo',
-          style: TextStyle(fontWeight: FontWeight.bold),
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Image.asset('assets/images/logo.png', height: 28),
+            const SizedBox(width: 10),
+            const Text(
+              'Recturo',
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
+          ],
         ),
       ),
       body: switch (provider.state) {

@@ -31,18 +31,7 @@ class AuthLayout extends StatelessWidget {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const CircleAvatar(
-                      radius: 36,
-                      backgroundColor: Colors.white,
-                      child: Text(
-                        'R',
-                        style: TextStyle(
-                          fontSize: 32,
-                          fontWeight: FontWeight.w800,
-                          color: AppTheme.purple,
-                        ),
-                      ),
-                    ),
+                    Image.asset('assets/images/logo.png', height: 88),
                     const SizedBox(height: 16),
                     const Text(
                       'Recturo',
@@ -54,7 +43,7 @@ class AuthLayout extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     const Text(
-                      'Baca, simpan, pahami.',
+                      'Bacaan harian untuk developer.',
                       style: TextStyle(color: Colors.white70),
                     ),
                   ],
